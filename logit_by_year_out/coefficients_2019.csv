@@ -1,0 +1,161 @@
+feature,item,kind,sd,text,OR_any,OR_other,OR_fedjob,OR_outside
+num__Q1,Q1,answer,1.1155298060516536,I am given a real opportunity to improve my skills in my organization.,0.9746271220041759,0.9356671675443325,0.9846599316656579,1.039044540186162
+num__Q2,Q2,answer,1.0083463842303335,I have enough information to do my job well.,1.0661936039707403,1.08771244878736,1.054787447955912,1.071286418562957
+num__Q3,Q3,answer,1.1926805510538512,I feel encouraged to come up with new and better ways of doing things.,1.020796229994624,1.0036755386740914,1.0434287171192171,0.9676071870030833
+num__Q4,Q4,answer,1.0767776440649819,My work gives me a feeling of personal accomplishment.,0.9527102191195697,0.9703496747877504,0.9401128990479832,0.9750313075951951
+num__Q5,Q5,answer,0.8962399206673346,I like the kind of work I do.,0.9194129624568332,0.9473957160195718,0.9073247653749744,0.8984624219333814
+num__Q6,Q6,answer,0.9540340235047806,I know what is expected of me on the job.,0.9708022206506002,1.0318734884213239,0.9404407314080203,0.9729617865062202
+num__Q7,Q7,answer,0.6472993513252359,When needed I am willing to put in the extra effort to get a job done.,0.9978209444141946,0.9747147708609062,1.0024209010143499,1.022353538925032
+num__Q8,Q8,answer,0.7174980480524664,I am constantly looking for ways to do my job better.,1.12598901727153,0.9736464531729708,1.2202811764983263,1.1312981716193118
+num__Q9,Q9,answer,1.277504748176833,"I have sufficient resources (for example, people, materials, budget) to get my …",0.9862943666210577,0.9877889332602073,0.9973437745077822,0.9288337969243322
+num__Q10,Q10,answer,1.1860073455945617,My workload is reasonable.,1.0005268296749892,0.9970848527759336,0.995997817067558,1.0272146299056097
+num__Q11,Q11,answer,1.19039183897769,My talents are used well in the workplace.,0.8809917237132311,0.9216771700834189,0.8682989070675823,0.844933136227391
+num__Q12,Q12,answer,0.8667114338243056,I know how my work relates to the agency's goals.,1.0709443630876543,1.039519149766201,1.0870684067120227,1.0723463472275627
+num__Q13,Q13,answer,0.7800089392731149,The work I do is important.,0.9736522598403552,0.9884562233723807,0.9750484356927234,0.9270791687381581
+num__Q14,Q14,answer,1.1732226056977073,"Physical conditions (for example, noise level, temperature, lighting, cleanline…",1.006939419040926,1.0039433469036676,1.0159268263900287,0.9695483619560183
+num__Q15,Q15,answer,1.1289389855067944,My performance appraisal is a fair reflection of my performance.,1.0101767364234226,0.9574589436357085,1.036453880337134,1.0184063236761614
+num__Q16,Q16,answer,0.8441820298952025,I am held accountable for achieving results.,1.0428272092031978,1.033992130445039,1.0662536034934171,0.9573143527117285
+num__Q17,Q17,answer,1.1772059836392557,"I can disclose a suspected violation of any law, rule or regulation without fea…",1.0204689315495452,1.0013740902831623,1.0265457144588443,1.0414187596741957
+num__Q18,Q18,answer,1.1529847387863188,My training needs are assessed.,0.9617836874744005,0.9926277723596023,0.9526226844041913,0.9309399789179286
+num__Q19,Q19,answer,1.1367862676495224,"In my most recent performance appraisal, I understood what I had to do to be ra…",1.0198156661177484,1.0488654403230748,1.010397720262382,0.9884977837687244
+num__Q20,Q20,answer,0.991473251385059,The people I work with cooperate to get the job done.,1.002842979700202,1.0069890113479791,0.997463087029851,1.0126012420067583
+num__Q21,Q21,answer,1.1632577036138325,My work unit is able to recruit people with the right skills.,0.9625850629743701,0.9300891458291568,0.9936299693290861,0.9173302602398958
+num__Q22,Q22,answer,1.208572333270112,Promotions in my work unit are based on merit.,0.9768049298060362,0.9722395098737048,0.9618796222741712,1.0715772964255768
+num__Q23,Q23,answer,1.1601849364733527,"In my work unit, steps are taken to deal with a poor performer who cannot or wi…",1.0017907905889074,1.0608703089631362,0.9698230075517207,0.99777692636486
+num__Q24,Q24,answer,1.1603796283679266,"In my work unit, differences in performance are recognized in a meaningful way.",1.0176060270338403,1.0460399984640338,1.01155316322632,0.9828391411343828
+num__Q25,Q25,answer,1.2000932897850844,Awards in my work unit depend on how well employees perform their jobs.,1.0096451791494834,1.0152172220131228,1.0027867239661645,1.0223209991029483
+num__Q26,Q26,answer,0.9955675818042895,Employees in my work unit share job knowledge with each other.,0.9899678981448236,0.9838950053736139,0.9772109271081647,1.074022527240443
+num__Q27,Q27,answer,1.062794077961469,The skill level in my work unit has improved in the past year.,1.0277584370729258,0.965704048815512,1.0594086979853852,1.047424483561907
+num__Q28,Q28,answer,0.8043665607597648,How would you rate the overall quality of work done by your work unit?,0.9888063592405374,1.0906749547399974,0.9369558072188501,0.975439564125296
+num__Q29,Q29,answer,0.9054430082576158,My work unit has the job-relevant knowledge and skills necessary to accomplish …,1.0075096470962954,0.973164659150566,1.0247724984331443,1.0179819005513493
+num__Q30,Q30,answer,1.1535269309998366,Employees have a feeling of personal empowerment with respect to work processes.,1.0398957946623228,1.025936166262645,1.0488538023081868,1.0342110730040643
+num__Q31,Q31,answer,1.1651310772287977,Employees are recognized for providing high quality products and services.,1.034120510867115,1.0378780827637917,1.0209220200205096,1.0988183517024583
+num__Q32,Q32,answer,1.168689411262482,Creativity and innovation are rewarded.,1.0068232728329785,1.0152389245370426,1.0142640021079785,0.9549125196640316
+num__Q33,Q33,answer,1.1735550389295573,Pay raises depend on how well employees perform their jobs.,1.0166244843867478,1.0047041026572456,1.041522673076566,0.9339809621937603
+num__Q35,Q35,answer,0.9685171384845794,Employees are protected from health and safety hazards on the job.,1.0548563911111726,1.0078257894526772,1.06646336076683,1.1232948976155999
+num__Q36,Q36,answer,0.899060839679906,My organization has prepared employees for potential security threats.,1.0137212472004375,1.0372437337014473,0.9986334689780154,1.0113945117439218
+num__Q37,Q37,answer,1.2106896438878507,"Arbitrary action, personal favoritism and coercion for partisan political purpo…",0.9565305118267262,1.010507500597088,0.9338458116415583,0.9346117875739093
+num__Q38,Q38,answer,1.0518095503759672,"Prohibited Personnel Practices (for example, illegally discriminating for or ag…",0.971321667547159,0.9378374568567791,0.970468189025218,1.0697321640017055
+num__Q39,Q39,answer,0.8991967310098271,My agency is successful at accomplishing its mission.,1.1362543674010437,1.0769218571145422,1.1877478339764753,1.083499291187114
+num__Q40,Q40,answer,1.0946894180458615,I recommend my organization as a good place to work.,0.707967359097952,0.7442258291147534,0.6917938680469266,0.6898263015224608
+num__Q41,Q41,answer,1.2307187389977656,I believe the results of this survey will be used to make my agency a better pl…,0.9812510634498807,0.9860955683152084,0.9870818065333639,0.9339301638367415
+num__Q42,Q42,answer,1.0182302592243673,My supervisor supports my need to balance work and other life issues.,0.9697574329844239,0.9220310847570545,0.9917829964040988,0.9922417976588764
+num__Q43,Q43,answer,1.1385732939586812,My supervisor provides me with opportunities to demonstrate my leadership skill…,1.0105507272538181,1.0003193318088321,1.0168321132906328,1.0064357520562164
+num__Q44,Q44,answer,1.1747042986216305,Discussions with my supervisor about my performance are worthwhile.,0.9447938162168827,0.9503397669852566,0.9526901255392923,0.9021608028915421
+num__Q45,Q45,answer,1.0001571446552366,My supervisor is committed to a workforce representative of all segments of soc…,1.0502981078479334,1.0650386915098295,1.037003981831766,1.0640631385617396
+num__Q46,Q46,answer,1.1574702815264588,My supervisor provides me with constructive suggestions to improve my job perfo…,0.9948446550809008,0.9502392262486777,1.0252587261606647,0.9684811720466439
+num__Q47,Q47,answer,1.1221008796163345,Supervisors in my work unit support employee development.,1.0176437268659293,1.0281276817382603,1.0099476552572544,1.0399926147741234
+num__Q48,Q48,answer,1.034715909659566,My supervisor listens to what I have to say.,1.04331183242666,1.0231641195644505,1.0457949112409721,1.082286985888263
+num__Q49,Q49,answer,0.9685437453540674,My supervisor treats me with respect.,1.025905324388083,0.9845275230817103,1.049339327567465,1.0087934800655878
+num__Q50,Q50,answer,0.9791441858807531,"In the last six months, my supervisor has talked with me about my performance.",0.9937603789440763,0.9504591136111311,1.002341687262511,1.0687129923660406
+num__Q51,Q51,answer,1.1750781795795182,I have trust and confidence in my supervisor.,0.9581305774376606,0.9877294331471294,0.9343091084160332,1.0192270147898916
+num__Q52,Q52,answer,1.0884555635379438,"Overall, how good a job do you feel is being done by your immediate supervisor?",0.9422984333380715,1.012963455413465,0.9083972100475476,0.9200227778942992
+num__Q53,Q53,answer,1.2409479939376233,"In my organization, senior leaders generate high levels of motivation and commi…",0.9799053027625827,1.0337462459642976,0.9570479593370357,0.9512039861847086
+num__Q54,Q54,answer,1.1842960099190494,My organization's senior leaders maintain high standards of honesty and integri…,1.032294132475345,1.0222072865657275,1.0243030417688521,1.102660558664077
+num__Q55,Q55,answer,1.0034732031577065,Supervisors work well with employees of different backgrounds.,1.0163347364961661,0.9834780653711734,1.0320025380934854,1.020512335563172
+num__Q56,Q56,answer,1.0939101794715989,Managers communicate the goals of the organization.,0.9724689209356187,0.9885577494810015,0.9648227047525857,0.9706302102419602
+num__Q57,Q57,answer,1.035324324914619,Managers review and evaluate the organization's progress toward meeting its goa…,1.0069665569081354,1.0072642555829185,1.0070327747875338,1.006511963654252
+num__Q58,Q58,answer,1.1672707747246842,"Managers promote communication among different work units (for example, about p…",0.9962958206332482,1.0199654850652413,0.9849421804711652,0.9876537011530507
+num__Q59,Q59,answer,1.127606773570093,Managers support collaboration across work units to accomplish work objectives.,1.0358031819401572,1.0139911191649047,1.0434101676687546,1.057337765483787
+num__Q60,Q60,answer,1.1440897182172882,"Overall, how good a job do you feel is being done by the manager directly above…",0.9644013645901437,0.9771447803305945,0.9457707518408422,1.0123096361931525
+num__Q61,Q61,answer,1.2083135841619468,I have a high level of respect for my organization's senior leaders.,1.0302671659901361,0.9504816740683998,1.096953072945662,0.9521844273202275
+num__Q62,Q62,answer,1.117920042021226,Senior leaders demonstrate support for Work/Life programs.,0.9808847043219946,1.0269880466912542,0.9577347098049818,0.9714810078518944
+num__Q63,Q63,answer,1.1419705849478787,How satisfied are you with your involvement in decisions that affect your work?,1.0272968200780137,1.0129004854941337,1.0318127770270478,1.0333531710615174
+num__Q64,Q64,answer,1.1509747903590817,How satisfied are you with the information you receive from management on what’…,1.048111591498186,1.0459054095968727,1.0443881150402394,1.0600677692138447
+num__Q65,Q65,answer,1.1804308345538457,How satisfied are you with the recognition you receive for doing a good job?,1.0193913035104514,1.035678999109457,1.0077393356806552,1.0397194271767047
+num__Q66,Q66,answer,1.1416737025038257,How satisfied are you with the policies and practices of your senior leaders?,1.0712389645624196,1.0058104428940435,1.1111353719111021,1.0666440151397059
+num__Q67,Q67,answer,1.2307691097863247,How satisfied are you with your opportunity to get a better job in your organiz…,0.7512041004218123,0.9038000560855297,0.6677438217181477,0.8005380089880964
+num__Q68,Q68,answer,1.122879580796064,How satisfied are you with the training you receive for your present job?,1.0416897726848866,1.0392439982747739,1.032199677147112,1.0790096816012542
+num__Q69,Q69,answer,1.0667748884827497,"Considering everything, how satisfied are you with your job?",0.6831150002155739,0.7295365945855136,0.6801455201746713,0.5798427221671955
+num__Q70,Q70,answer,1.1469547144265135,"Considering everything, how satisfied are you with your pay?",0.8980054446326522,0.9572812645003511,0.8990316423236963,0.7521437540829514
+num__Q71,Q71,answer,1.1059420292468314,"Considering everything, how satisfied are you with your organization?",0.813299876752526,0.8179950971834957,0.8163058016244223,0.8054581352480165
+num__Q74,Q74,answer,1.381118859678154,How was your everyday work impacted during (if you worked) or after the partial…,0.9719401277420424,0.9838002903464186,0.9461711377057589,1.0606968522969136
+num__Q77,Q77,answer,0.9783443137351637,"My agency provided the support (e.g., communication, assistance, guidance) I ne…",0.9971989708735662,0.993438482645174,1.0135964623228424,0.9331714695218237
+num__Q75_1,Q75_1,answer,0.3746705591109113,Unmanageable workload — In what ways did the partial government shutdown negati…,1.064464366437129,0.986010293953822,1.116399182927728,1.0707628295534535
+num__Q75_2,Q75_2,answer,0.4430028149946409,Missed deadlines — In what ways did the partial government shutdown negatively …,1.0542836401905054,1.0303269695111001,1.0808641053445343,1.017881760933145
+num__Q75_3,Q75_3,answer,0.3231409328936214,Unrecoverable loss of work — In what ways did the partial government shutdown n…,1.0760012872018407,1.107055475850057,1.0092391123039033,1.2328221653770486
+num__Q75_4,Q75_4,answer,0.44343838905487365,Reduced customer service — In what ways did the partial government shutdown neg…,1.073195748307844,1.105030374904106,1.061239060337619,1.0435733346665714
+num__Q75_5,Q75_5,answer,0.486255078248985,Delayed work — In what ways did the partial government shutdown negatively affe…,0.9365303676740513,0.9083111190919003,0.9441013888291727,1.0136589236318638
+num__Q75_6,Q75_6,answer,0.3745130626543005,Reduced work quality — In what ways did the partial government shutdown negativ…,1.0630225857509639,0.9441138075124106,1.136318551242565,1.0872698730784645
+num__Q75_7,Q75_7,answer,0.3470492289451314,Cutback of critical work — In what ways did the partial government shutdown neg…,0.997746547392345,0.9728185968392982,0.979533923624205,1.1026981648803549
+num__Q75_8,Q75_8,answer,0.4326275867611482,Time lost in restarting work — In what ways did the partial government shutdown…,1.0582628386229194,1.0465251334100736,1.0271502466940083,1.2412636747557344
+num__Q75_9,Q75_9,answer,0.25305699274334176,Unmet statutory requirements — In what ways did the partial government shutdown…,1.2197863858608482,1.1635825035342127,1.285748343194855,1.0963598536895391
+num__Q75_10,Q75_10,answer,0.34955517192802915,Other — In what ways did the partial government shutdown negatively affect your…,0.9765097670898408,0.9717118704398476,0.9828762047952385,0.9650343345990382
+num__missingindicator_Q1,Q1,no answer (flag),0.07908208108661813,I am given a real opportunity to improve my skills in my organization.,0.9384845478296315,0.9686430752993503,0.9455297891417752,0.7023928207966159
+num__missingindicator_Q2,Q2,no answer (flag),0.07608065285561294,I have enough information to do my job well.,0.9736273154952567,1.0744275852418073,0.9157028035698049,0.997254310882885
+num__missingindicator_Q3,Q3,no answer (flag),0.09603274199280343,I feel encouraged to come up with new and better ways of doing things.,1.0261979646378114,1.1421515019021786,0.9272147965926149,1.1765532237174818
+num__missingindicator_Q4,Q4,no answer (flag),0.06438234704731952,My work gives me a feeling of personal accomplishment.,1.0099929459657757,0.9473233069564438,1.0401851258388957,1.0338658345297238
+num__missingindicator_Q5,Q5,no answer (flag),0.06884280274398648,I like the kind of work I do.,1.1041545373136354,1.2334919113926706,1.0733621233144723,0.8107493524605711
+num__missingindicator_Q6,Q6,no answer (flag),0.07028089510413428,I know what is expected of me on the job.,0.9928536953175476,0.8165397924768693,1.096858687950397,0.9631643929570995
+num__missingindicator_Q7,Q7,no answer (flag),0.06003369034086203,When needed I am willing to put in the extra effort to get a job done.,1.124127813543661,1.1328704185598453,1.070007515755388,1.2679968421875352
+num__missingindicator_Q8,Q8,no answer (flag),0.052185355217566884,I am constantly looking for ways to do my job better.,0.9307973402175651,1.1793398127593069,0.7907335694769329,0.9282672932741174
+num__missingindicator_Q9,Q9,no answer (flag),0.10033916843197212,"I have sufficient resources (for example, people, materials, budget) to get my …",1.062374579802696,1.1825005999637255,0.9588993530151714,1.1749139770335648
+num__missingindicator_Q10,Q10,no answer (flag),0.09102433105685127,My workload is reasonable.,0.956061603422988,0.976469671016164,0.9702495968899485,0.8059179777620169
+num__missingindicator_Q11,Q11,no answer (flag),0.12582686065668391,My talents are used well in the workplace.,1.2118932474821107,1.3215483407679245,1.160173865414151,1.1036455693682679
+num__missingindicator_Q12,Q12,no answer (flag),0.08723494326645438,I know how my work relates to the agency's goals.,0.9917783830610322,0.9592657875504667,1.0162187816985504,0.9669031956368072
+num__missingindicator_Q13,Q13,no answer (flag),0.0870508318656454,The work I do is important.,0.9954780152449002,1.0789248693841649,0.945359210233937,0.9520983810091905
+num__missingindicator_Q14,Q14,no answer (flag),0.08344751585266601,"Physical conditions (for example, noise level, temperature, lighting, cleanline…",0.9237979709318205,1.0000677829555917,0.8833043293377537,0.8995201546262923
+num__missingindicator_Q15,Q15,no answer (flag),0.12365124741498602,My performance appraisal is a fair reflection of my performance.,1.016217779319221,0.9568075608226903,1.0472633866111674,0.9935526468645703
+num__missingindicator_Q16,Q16,no answer (flag),0.09326054519589531,I am held accountable for achieving results.,1.006674721641484,0.9205814075647288,1.0391226147106272,1.099334576141583
+num__missingindicator_Q17,Q17,no answer (flag),0.1990242355657548,"I can disclose a suspected violation of any law, rule or regulation without fea…",0.9201750503149166,0.9561746614187693,0.893604219295554,0.9485809782041206
+num__missingindicator_Q18,Q18,no answer (flag),0.10721942455949435,My training needs are assessed.,1.0343162831640818,1.0976124872613846,0.965761302579879,1.1312989645513594
+num__missingindicator_Q19,Q19,no answer (flag),0.1399985103120847,"In my most recent performance appraisal, I understood what I had to do to be ra…",0.9268433484688786,0.9106662932471669,0.9454487153740271,0.8980107001977065
+num__missingindicator_Q20,Q20,no answer (flag),0.05345324471884076,The people I work with cooperate to get the job done.,1.0635361764739963,1.4552431158280652,0.7631504590912411,1.1235304373725348
+num__missingindicator_Q21,Q21,no answer (flag),0.18593170418253593,My work unit is able to recruit people with the right skills.,0.9520576428222038,1.1000411254828009,0.9081570396238167,0.6978035376299234
+num__missingindicator_Q22,Q22,no answer (flag),0.25041373940494466,Promotions in my work unit are based on merit.,1.0368626087059305,1.0152126069415668,1.066862363493527,0.9492587550444016
+num__missingindicator_Q23,Q23,no answer (flag),0.29949242495262635,"In my work unit, steps are taken to deal with a poor performer who cannot or wi…",0.9423297793554877,0.9501057992638722,0.924500662101404,1.0463898047225126
+num__missingindicator_Q24,Q24,no answer (flag),0.23915924472488836,"In my work unit, differences in performance are recognized in a meaningful way.",0.9710893762064831,0.984638924106713,0.9682617829483157,0.9609180286282321
+num__missingindicator_Q25,Q25,no answer (flag),0.24845874826952724,Awards in my work unit depend on how well employees perform their jobs.,0.9680246055343522,0.907279966087725,1.0012241410695946,1.0137090211196653
+num__missingindicator_Q26,Q26,no answer (flag),0.08293250968882494,Employees in my work unit share job knowledge with each other.,1.0597489464646805,1.1321901386589228,1.0154704446678142,0.9819934200892503
+num__missingindicator_Q27,Q27,no answer (flag),0.19832181930324966,The skill level in my work unit has improved in the past year.,0.8717994660004519,0.9177138996326466,0.8313117075933134,0.9422894533802014
+num__missingindicator_Q28,Q28,no answer (flag),0.04003576370333763,How would you rate the overall quality of work done by your work unit?,0.9493577659024273,1.0980279245312843,0.8380313956121719,0.8125279923140528
+num__missingindicator_Q29,Q29,no answer (flag),0.09671842406349042,My work unit has the job-relevant knowledge and skills necessary to accomplish …,0.9469490695315012,1.1155702350456929,0.8494200279911347,0.8760886075561398
+num__missingindicator_Q30,Q30,no answer (flag),0.15444437944806136,Employees have a feeling of personal empowerment with respect to work processes.,0.9460249224269249,0.9848144997134798,0.9467708695890774,0.7912881038412715
+num__missingindicator_Q31,Q31,no answer (flag),0.14628757602680484,Employees are recognized for providing high quality products and services.,0.9528224108422855,0.9546954402694717,0.960730559771087,0.8929711742434157
+num__missingindicator_Q32,Q32,no answer (flag),0.1897632623751806,Creativity and innovation are rewarded.,1.0318539335420227,1.1178744878430324,1.036896907473419,0.7422389014246635
+num__missingindicator_Q33,Q33,no answer (flag),0.25852992027048877,Pay raises depend on how well employees perform their jobs.,1.0131827956064239,1.005845154625205,1.0172949815684098,1.0210166398367266
+num__missingindicator_Q35,Q35,no answer (flag),0.12503886988563498,Employees are protected from health and safety hazards on the job.,1.0066039448744801,0.9905854228644047,1.025054890343557,0.9671580137981104
+num__missingindicator_Q36,Q36,no answer (flag),0.11960594107847365,My organization has prepared employees for potential security threats.,1.0316614306281047,1.0575794553732427,1.0044411676928797,1.0785806884981743
+num__missingindicator_Q37,Q37,no answer (flag),0.23114527425467057,"Arbitrary action, personal favoritism and coercion for partisan political purpo…",0.9954701823258592,0.9107712864247424,1.0460029444187726,1.0312163643357166
+num__missingindicator_Q38,Q38,no answer (flag),0.2801019091667961,"Prohibited Personnel Practices (for example, illegally discriminating for or ag…",1.0259011353339382,1.0085926730522892,1.0433898543221698,0.9778844133243706
+num__missingindicator_Q39,Q39,no answer (flag),0.13413019392285402,My agency is successful at accomplishing its mission.,0.921992784604096,1.0032373454230543,0.8724376568160352,0.9413978562091837
+num__missingindicator_Q40,Q40,no answer (flag),0.04008981545842283,I recommend my organization as a good place to work.,1.1590058922943647,1.1706545487021627,1.1150788594504275,1.2017191925672854
+num__missingindicator_Q41,Q41,no answer (flag),0.25480731438550125,I believe the results of this survey will be used to make my agency a better pl…,1.0113105562113858,1.0550816021659681,0.9811858189346296,1.0623658739721953
+num__missingindicator_Q42,Q42,no answer (flag),0.08009264512395094,My supervisor supports my need to balance work and other life issues.,0.9899596295506421,0.9952895018503581,0.9794124693819809,0.9984416552251518
+num__missingindicator_Q43,Q43,no answer (flag),0.0850991510005829,My supervisor provides me with opportunities to demonstrate my leadership skill…,0.9595472554894633,1.0734104894894818,0.911053756257529,0.8512446477517391
+num__missingindicator_Q44,Q44,no answer (flag),0.1106163528832887,Discussions with my supervisor about my performance are worthwhile.,1.068925220219919,0.9835113581828879,1.0935156755690814,1.1961772456924125
+num__missingindicator_Q45,Q45,no answer (flag),0.2629025903078882,My supervisor is committed to a workforce representative of all segments of soc…,0.9642566946424311,0.9656296347294354,0.9431822241505678,1.0754466573737653
+num__missingindicator_Q46,Q46,no answer (flag),0.08487243619082534,My supervisor provides me with constructive suggestions to improve my job perfo…,0.9108412564701319,0.9433918466772157,0.8932332013745352,0.9057861015404861
+num__missingindicator_Q47,Q47,no answer (flag),0.12252221363309908,Supervisors in my work unit support employee development.,0.968529018257613,1.0552436722880632,0.9303611622474259,0.8802359278775418
+num__missingindicator_Q48,Q48,no answer (flag),0.05329136025630756,My supervisor listens to what I have to say.,0.905535884605074,0.8694886445049184,0.8498859513999562,1.2802204335816956
+num__missingindicator_Q49,Q49,no answer (flag),0.05570841863669641,My supervisor treats me with respect.,1.1278615120304456,1.2007216578930282,1.023781753033903,1.5583635665296702
+num__missingindicator_Q50,Q50,no answer (flag),0.05276176602079931,"In the last six months, my supervisor has talked with me about my performance.",1.1293172768293083,1.2772174322111223,1.0967260686377724,0.7669954527788456
+num__missingindicator_Q51,Q51,no answer (flag),0.05480973883314219,I have trust and confidence in my supervisor.,1.0589025107051613,1.0688683197786963,1.1181932751711623,0.7550721271602904
+num__missingindicator_Q52,Q52,no answer (flag),0.045215291298164234,"Overall, how good a job do you feel is being done by your immediate supervisor?",0.9193904770233694,0.9145842855734827,0.9080177109589669,0.8898814173308014
+num__missingindicator_Q53,Q53,no answer (flag),0.1556897010125726,"In my organization, senior leaders generate high levels of motivation and commi…",0.9942405010992288,0.9980435340651265,0.9916652501505359,0.9609418112665351
+num__missingindicator_Q54,Q54,no answer (flag),0.24398960686419463,My organization's senior leaders maintain high standards of honesty and integri…,0.9683392572024043,1.0211860192325262,0.9532835824176555,0.8972779758267693
+num__missingindicator_Q55,Q55,no answer (flag),0.22738966205232183,Supervisors work well with employees of different backgrounds.,0.9451125826710493,1.0070756158345235,0.9183970151336315,0.9130289667298798
+num__missingindicator_Q56,Q56,no answer (flag),0.13266267883231037,Managers communicate the goals of the organization.,1.0782514355170276,1.0654993768423238,1.072143651082004,1.1147899811012199
+num__missingindicator_Q57,Q57,no answer (flag),0.24569929068806864,Managers review and evaluate the organization's progress toward meeting its goa…,0.9927466585403193,0.997067120176935,0.9893455355974156,0.9989579684092957
+num__missingindicator_Q58,Q58,no answer (flag),0.18483246819082588,"Managers promote communication among different work units (for example, about p…",0.9898198844446414,0.9807686313915852,0.9872794811904585,1.043140709181424
+num__missingindicator_Q59,Q59,no answer (flag),0.20125734584421068,Managers support collaboration across work units to accomplish work objectives.,0.9568828962485674,1.0419505984610447,0.9231863446992207,0.8496337902527488
+num__missingindicator_Q60,Q60,no answer (flag),0.22733434697199575,"Overall, how good a job do you feel is being done by the manager directly above…",0.9769659100904621,0.9834658863439131,0.9887514602678589,0.9110666074197852
+num__missingindicator_Q61,Q61,no answer (flag),0.13074523694968163,I have a high level of respect for my organization's senior leaders.,0.9536951186738546,1.0044802736768697,0.9003601097735016,1.074521401783907
+num__missingindicator_Q62,Q62,no answer (flag),0.2739491596079642,Senior leaders demonstrate support for Work/Life programs.,0.9212912434992762,0.9360772961295233,0.9007281852858426,0.9595988136322242
+num__missingindicator_Q63,Q63,no answer (flag),0.05974558595009716,How satisfied are you with your involvement in decisions that affect your work?,1.071493578703225,1.0892587978612316,1.057386670777371,1.0425531114999327
+num__missingindicator_Q64,Q64,no answer (flag),0.06055233490462829,How satisfied are you with the information you receive from management on what’…,1.1170344188792611,0.9871908241766797,1.2045654369676895,1.1307031693204805
+num__missingindicator_Q65,Q65,no answer (flag),0.0626349509144153,How satisfied are you with the recognition you receive for doing a good job?,0.9194069247583633,0.9985714452495423,0.9169740471086575,0.6949694716815878
+num__missingindicator_Q66,Q66,no answer (flag),0.06588698376495065,How satisfied are you with the policies and practices of your senior leaders?,1.0606297942818295,0.985180579981834,1.0542121440377406,1.3861968981978912
+num__missingindicator_Q67,Q67,no answer (flag),0.06769215585455032,How satisfied are you with your opportunity to get a better job in your organiz…,1.0740670072751985,1.0403399782015996,1.109436168779369,1.0712714207013112
+num__missingindicator_Q68,Q68,no answer (flag),0.06309776308772887,How satisfied are you with the training you receive for your present job?,1.0327682165364027,0.9292899331993137,1.111812215119055,0.9617907802440274
+num__missingindicator_Q69,Q69,no answer (flag),0.06254886312490043,"Considering everything, how satisfied are you with your job?",1.3011548480041855,1.4346323867980824,1.207278331851761,1.2763718258086238
+num__missingindicator_Q70,Q70,no answer (flag),0.06716540816079722,"Considering everything, how satisfied are you with your pay?",0.9359684978486121,0.9811412780598459,0.8932082627031446,1.0781574780757195
+num__missingindicator_Q71,Q71,no answer (flag),0.09114159223869714,"Considering everything, how satisfied are you with your organization?",1.2246596443130848,1.498823413790443,1.0443156400713232,0.9584544486732723
+num__missingindicator_Q74,Q74,no answer (flag),0.12047557105910268,How was your everyday work impacted during (if you worked) or after the partial…,1.0140920518733472,0.9542643018965636,0.9592745152327526,1.5507742114475045
+num__missingindicator_Q77,Q77,no answer (flag),0.40371821078437287,"My agency provided the support (e.g., communication, assistance, guidance) I ne…",0.9049180347340278,0.8813142392784666,0.9238831620906464,0.8707708039379303
+cat__Q73_1,Q73,category = 1,1.0,Which of the following best describes the impact of the partial government shut…,1.031051799782816,0.7348878050276325,1.0346825529805328,0.7607726269896613
+cat__Q73_2,Q73,category = 2,1.0,Which of the following best describes the impact of the partial government shut…,0.8351398947546019,0.7433581538915186,0.7621489587809058,0.49369271246370783
+cat__Q73_3,Q73,category = 3,1.0,Which of the following best describes the impact of the partial government shut…,0.7912438438605063,0.7196933286265432,0.6757658044837372,0.5789026400703013
+cat__Q73_4,Q73,category = 4,1.0,Which of the following best describes the impact of the partial government shut…,0.7296491425262734,0.6261986096969294,0.6470730860664134,0.5391093263513067
+cat__Q73_5,Q73,category = 5,1.0,Which of the following best describes the impact of the partial government shut…,1.0175908153020972,0.972090418338663,0.8855072455317923,0.6481995244564809
+cat__Q73_NA,Q73,category = NA,1.0,Which of the following best describes the impact of the partial government shut…,1.0039705498133653,0.9634547180516012,0.9843429385889382,0.9664495799317516

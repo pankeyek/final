@@ -1,0 +1,45 @@
+EASIEST TO HARDEST TO PREDICT (average test AUC over the years; 0.5 = chance, 1 = perfect):
+  Yes, outside federal govt    0.790  (range 0.779-0.807; easiest type in 11 of 11 years)
+  Yes, another federal job     0.758  (range 0.738-0.767; easiest type in 0 of 11 years)
+  Yes, other reason            0.647  (range 0.639-0.653; easiest type in 0 of 11 years)
+  any leaving                  0.780  (range 0.772-0.794)
+
+BEST / WORST YEAR for spotting any leaving: 2022 (AUC 0.794) / 2020 (0.772); their 95% intervals do not overlap, so the difference is real.
+Pseudo-R² ranges 0.131-0.153: the survey explains roughly 14% of the uncertainty about who is considering leaving.
+
+SHARE CONSIDERING LEAVING: 35.6% in 2014, 36.8% in 2024, highest 38.3% in 2021.
+  Yes, other reason            11.5% -> 12.4%
+  Yes, another federal job     19.5% -> 20.3%
+  Yes, outside federal govt    4.6% -> 4.1%
+
+TARGETING: the 10% of employees the model rates most at risk contain, on average,
+  23% of those answering 'any leaving' (2.3x their average rate)
+  20% of those answering 'Yes, other reason' (2.0x their average rate)
+  25% of those answering 'Yes, another federal job' (2.5x their average rate)
+  37% of those answering 'Yes, outside federal govt' (3.7x their average rate)
+
+MOST IMPORTANT QUESTIONS across years (asked in at least 3 years; average % of total importance):
+  overall:
+    25.7%  Considering everything, how satisfied are you with your job?  (11 years)
+    19.2%  How satisfied are you with your opportunity to get a better job in your organization?  (6 years)
+    13.6%  I recommend my organization as a good place to work.  (11 years)
+     6.7%  I feel a strong personal attachment to my organization.  (3 years)
+     6.1%  Considering everything, how satisfied are you with your pay?  (11 years)
+  for 'Yes, other reason':
+    14.6%  Considering everything, how satisfied are you with your job?  (11 years)
+    11.0%  I recommend my organization as a good place to work.  (11 years)
+     8.5%  Considering everything, how satisfied are you with your organization?  (11 years)
+  for 'Yes, another federal job':
+    30.2%  How satisfied are you with your opportunity to get a better job in your organization?  (6 years)
+    20.3%  Considering everything, how satisfied are you with your job?  (11 years)
+    13.2%  I recommend my organization as a good place to work.  (11 years)
+  for 'Yes, outside federal govt':
+    27.7%  Considering everything, how satisfied are you with your job?  (11 years)
+    20.7%  Considering everything, how satisfied are you with your pay?  (11 years)
+     5.9%  I recommend my organization as a good place to work.  (11 years)
+
+BIGGEST CHANGES in importance, 2014 -> 2024 (questions asked in both years; changes of at least 0.5 points):
+    up:  2.7% -> 10.7%  Considering everything, how satisfied are you with your pay?
+    up: 21.5% -> 29.3%  Considering everything, how satisfied are you with your job?
+    up:  2.8% ->  5.7%  My talents are used well in the workplace.
+  down: 15.8% ->  9.5%  I recommend my organization as a good place to work.

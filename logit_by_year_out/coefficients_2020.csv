@@ -1,0 +1,95 @@
+feature,item,kind,sd,text,OR_any,OR_other,OR_fedjob,OR_outside
+num__Q1,Q1,answer,1.0635082980821096,I am given a real opportunity to improve my skills in my organization.,0.9485263607976371,0.912863679310483,0.9568390654811679,1.035208717692836
+num__Q2,Q2,answer,1.1362255591608612,I feel encouraged to come up with new and better ways of doing things.,1.05104035271275,1.0364546328521838,1.0740697409349798,0.9930750207772949
+num__Q3,Q3,answer,1.0309301257916685,My work gives me a feeling of personal accomplishment.,0.9353936809284941,0.9334451531286302,0.9398966813786066,0.9217933877420961
+num__Q4,Q4,answer,0.9073219603636895,I know what is expected of me on the job.,1.0056196070210746,1.0332069205244652,0.9927449830744757,0.9734573674698189
+num__Q5,Q5,answer,1.1599984067510023,My workload is reasonable.,0.9752140565862314,0.9736648636680082,0.9738982113788914,0.9823891334631425
+num__Q6,Q6,answer,1.129188253664359,My talents are used well in the workplace.,0.8687030337873671,0.9426268906801337,0.8329581052099871,0.8228419137071576
+num__Q7,Q7,answer,0.821651721758152,I know how my work relates to the agency's goals.,1.0867698505001937,1.0338538432958988,1.1181304188079157,1.0834331489314704
+num__Q8,Q8,answer,1.1547510921654986,"I can disclose a suspected violation of any law, rule or regulation without fea…",1.0112113395679587,0.9867277660753478,1.0234799406560358,1.0406326303273565
+num__Q9,Q9,answer,0.9051107129915683,The people I work with cooperate to get the job done.,1.0178142341501188,1.033555584758625,1.0010291998734306,1.0486630827894343
+num__Q10,Q10,answer,1.119919475249068,"In my work unit, steps are taken to deal with a poor performer who cannot or wi…",1.0076409553682517,1.045348629404285,0.9814396832745564,1.0167458914694023
+num__Q11,Q11,answer,1.2710995483126997,In my work unit poor performers usually:,0.9906531125780157,1.0022423587514853,0.9847740211668344,0.9669794676429787
+num__Q12,Q12,answer,1.1033328303041232,"In my work unit, differences in performance are recognized in a meaningful way.",0.9991638023888642,1.0214515438449048,0.996520620915994,0.9405313266521356
+num__Q13,Q13,answer,0.8861619454186721,My work unit has the job-relevant knowledge and skills necessary to accomplish …,1.0134613216507051,0.9975260378069313,1.0114012143234952,1.0678617087868896
+num__Q14,Q14,answer,1.1158883630641123,Employees are recognized for providing high quality products and services.,1.0448035546490368,1.040550414550214,1.0407026857549884,1.0957057994693054
+num__Q15,Q15,answer,1.017284459794539,Employees are protected from health and safety hazards on the job.,1.0229959797528512,1.0038404081065007,1.039148364019124,1.0106751010895312
+num__Q16,Q16,answer,0.8716661333816277,My agency is successful at accomplishing its mission.,1.1680512404369847,1.1035218185255988,1.2388284533197276,1.0655042050317363
+num__Q17,Q17,answer,1.0475052855043407,I recommend my organization as a good place to work.,0.7471359312066821,0.7834303123291633,0.721217592555327,0.7658407930779556
+num__Q18,Q18,answer,1.1890287891517277,I believe the results of this survey will be used to make my agency a better pl…,0.9392542616624711,0.955326194830756,0.936457093536257,0.8977438903974474
+num__Q19,Q19,answer,0.9513085970705519,My supervisor supports my need to balance work and other life issues.,0.9890011462985132,0.9644341940295094,1.009949036736691,0.9645650755454436
+num__Q20,Q20,answer,0.9346989877501797,My supervisor is committed to a workforce representative of all segments of soc…,1.0443327576378776,1.0000318446436123,1.0732224341221426,1.0352049069762808
+num__Q21,Q21,answer,1.0286105873858529,Supervisors in my work unit support employee development.,0.9878510810010808,1.0018553353238135,0.974698507259104,1.0198146247688984
+num__Q22,Q22,answer,0.9757145557941913,My supervisor listens to what I have to say.,1.0251673453827594,1.0058468682652553,1.034499828468287,1.037512264625176
+num__Q23,Q23,answer,0.9139989481305144,My supervisor treats me with respect.,1.0246681463552874,0.9479933680350704,1.065462411765569,1.051805248591196
+num__Q24,Q24,answer,1.1066111592683696,I have trust and confidence in my supervisor.,0.9389887311860171,0.9649417459538818,0.916662496600511,0.9940534905729308
+num__Q25,Q25,answer,1.011850798391965,"Overall, how good a job do you feel is being done by you immediate supervisor?",0.9383875539865841,1.013490779846238,0.8902354075896695,0.959453150811882
+num__Q26,Q26,answer,1.2048882024889798,"In my organization, senior leaders generate high levels of motivation and commi…",0.9788752734707327,1.040880667301235,0.9636889091548294,0.8676362341184299
+num__Q27,Q27,answer,1.1489961005534557,My organization's senior leaders maintain high standards of honesty and integri…,1.0536245925260674,1.0308763912017518,1.0472002449383337,1.1692334167461524
+num__Q28,Q28,answer,1.062391794615027,Managers communicate the goals of the organization.,0.988835550666784,0.9921590429793782,0.9816257256425327,1.0208123854700402
+num__Q29,Q29,answer,1.15048615570995,"Mangers promote communication among different work units (for example, about pr…",1.0148724397787021,1.0220050927831257,1.0065789961460978,1.031332719062108
+num__Q30,Q30,answer,1.0852422642176491,"Overall, how good a job do you feel is being done by the manager directly above…",0.9648760624663257,0.987016522949658,0.9393219141504456,1.0138044052775805
+num__Q31,Q31,answer,1.1632332943056398,I have a high level of respect for my organization's senior leaders.,1.034807205875607,0.9305894218930078,1.1278991102534905,0.9508102809039408
+num__Q32,Q32,answer,1.0579699300180267,Senior leaders demonstrate support for Work/Life programs.,0.9786755773979233,1.0225994816861308,0.9529621961585187,0.9740478841825082
+num__Q33,Q33,answer,1.1086057499312667,How satisfied are you with your involvement in decisions that affect your work?,1.0202793987981709,1.0009128218286771,1.0188837744479602,1.0946138007250572
+num__Q34,Q34,answer,1.1218696783642694,How satisfied are you with the information you receive from management on what'…,1.0195251836995556,1.0268083235417647,1.0123070261783453,1.0282656398717187
+num__Q35,Q35,answer,1.1488534081183062,How satisfied are you with the recognition you receive for doing a good job?,1.0020280594370343,1.0179968799923207,0.9799732409182504,1.0565938880588965
+num__Q36,Q36,answer,1.0322349308853154,"Considering everything, how satisfied are you with your job?",0.6371322745323055,0.6931600298279353,0.6289363943425285,0.5142002116899358
+num__Q37,Q37,answer,1.1030979928138318,"Considering everything, how satisfied are you with your pay?",0.8680705227217707,0.9858269423520355,0.8283684062919796,0.7165726358699166
+num__Q38,Q38,answer,1.0576600430926295,"Considering everything, how satisfied are you with your organization?",0.8038063719032892,0.8237288727983253,0.8008648315069441,0.749230996322321
+num__Q58,Q58,answer,0.9533045977866281,How satisfied are you with the Telework program in your agency?,0.8912810802651271,0.9288086545907503,0.8738544824655367,0.8453044531099589
+num__Q60,Q60,answer,0.8179820126295047,"Alternative Work Schedules (for example, compressed work schedule, flexible wor…",0.9452586691616897,0.9522444658778951,0.9501678279840773,0.8971746196108882
+num__Q61,Q61,answer,0.7694131099597873,"Health and Wellness Programs (for example, onsite exercise, flu vaccination, me…",0.9691824317189748,0.9847927756777811,0.9655837903816937,0.9168219679748558
+num__Q62,Q62,answer,0.6374846508278543,"Employee Assistance Program - EAP (for example, short-term counseling, referral…",0.9983786598100696,0.9719826905331302,1.0151103643985817,0.9592925987404222
+num__Q63,Q63,answer,0.5277502811081831,"Child Care Programs (for example, child care center, parenting classes and supp…",0.9360304366727377,0.9841231718780261,0.9284747287325074,0.8672593609002959
+num__Q64,Q64,answer,0.42339440762724107,"Elder Care Programs (for example, elder/adult care, support groups, resources)",1.0336790753791354,0.9608926887310735,1.0579082688375965,1.1014671335089044
+num__Q59_01,Q59_01,answer,0.49999881828443693,"Alternative Work Schedules (for example, compressed work schedule, flexible wor…",1.1094345378049746,1.077075201095759,1.1559844425692243,1.029879919111224
+num__Q59_02,Q59_02,answer,0.39938382001882833,"Health and Wellness Programs (for example, onsite exercise, flu vaccination, me…",1.0413133995748676,0.9508605154097741,1.1040453328268327,1.106716453308884
+num__Q59_03,Q59_03,answer,0.23543341765914833,"Employee Assistance Program – EAP (for example, short-term counseling, referral…",1.0815886750814245,0.9989802370667025,1.1191377488808523,1.2690148571482947
+num__Q59_04,Q59_04,answer,0.17126357379809776,"Child Care Programs (for example, child care center, parenting classes and supp…",0.8971320593483812,0.5931751291625046,1.0238550420302746,1.2008740334315304
+num__Q59_05,Q59_05,answer,0.07412965139120516,"Elder Care Programs (for example, elder/adult care, support groups, resources) …",1.1486608869146535,1.5510410758791333,0.961144945105632,0.6964031743677577
+num__Q59_06,Q59_06,answer,0.48833940580485324,None listed above — How satisfied are you with the Telework program in your age…,1.0061696669494276,1.0479289733964654,0.9904010220243183,0.955429965736809
+num__missingindicator_Q1,Q1,no answer (flag),0.08353420171631555,I am given a real opportunity to improve my skills in my organization.,0.9765582599155218,1.1415271627925407,0.8411110892243485,0.8589675972339494
+num__missingindicator_Q2,Q2,no answer (flag),0.11842417267990257,I feel encouraged to come up with new and better ways of doing things.,1.0155941397241364,1.2060495763738528,0.8800533672335138,0.9541411958352317
+num__missingindicator_Q3,Q3,no answer (flag),0.09551599863633582,My work gives me a feeling of personal accomplishment.,0.9915623552550122,1.2149559743873062,0.8579364224659439,0.681874619299504
+num__missingindicator_Q4,Q4,no answer (flag),0.06346355525029916,I know what is expected of me on the job.,1.0728643319802482,0.9679231368084958,1.1111051227352373,1.1001730032530717
+num__missingindicator_Q5,Q5,no answer (flag),0.0875221317357857,My workload is reasonable.,0.9235372261640246,1.0424417277789426,0.8244964872396194,0.8303834225144219
+num__missingindicator_Q6,Q6,no answer (flag),0.1402546722359722,My talents are used well in the workplace.,1.2084209919053004,1.2940969830791413,1.1517454629972594,1.1200890111129143
+num__missingindicator_Q7,Q7,no answer (flag),0.09396200420621298,I know how my work relates to the agency's goals.,0.9447271625782669,1.0517751726248363,0.8253724046679028,1.0423048068122966
+num__missingindicator_Q8,Q8,no answer (flag),0.17447712947689195,"I can disclose a suspected violation of any law, rule or regulation without fea…",0.8834195395656639,0.9088328425836113,0.8681584177897431,0.8440599718607421
+num__missingindicator_Q9,Q9,no answer (flag),0.03866465880175579,The people I work with cooperate to get the job done.,1.0430789588437752,0.9517481932767125,1.0008569352332106,1.6353639775851214
+num__missingindicator_Q10,Q10,no answer (flag),0.3431349929316341,"In my work unit, steps are taken to deal with a poor performer who cannot or wi…",0.9724535437725116,0.9723122308592499,0.9625402292357911,1.0449784616732805
+num__missingindicator_Q11,Q11,no answer (flag),0.41998185888942097,In my work unit poor performers usually:,0.8377585426221256,0.855195659844566,0.860669717686026,0.6774096543341442
+num__missingindicator_Q12,Q12,no answer (flag),0.2707081614004803,"In my work unit, differences in performance are recognized in a meaningful way.",0.9053601088385606,0.9077747055926906,0.9108606448400621,0.8897991347972553
+num__missingindicator_Q13,Q13,no answer (flag),0.09824016037905406,My work unit has the job-relevant knowledge and skills necessary to accomplish …,0.9609551726963379,1.0460171524986495,0.9304876788412375,0.8191288270148489
+num__missingindicator_Q14,Q14,no answer (flag),0.12531147458126315,Employees are recognized for providing high quality products and services.,0.9882306963266632,0.9801081569136155,1.0164783770387578,0.8382247806089046
+num__missingindicator_Q15,Q15,no answer (flag),0.11603802226455458,Employees are protected from health and safety hazards on the job.,0.9972411842211992,1.077752950163913,0.9339370503654698,0.9938910605531069
+num__missingindicator_Q16,Q16,no answer (flag),0.12045882294682668,My agency is successful at accomplishing its mission.,0.8774886403600055,0.9341252102100301,0.8288403590946498,0.8902274349874816
+num__missingindicator_Q17,Q17,no answer (flag),0.0371271724323485,I recommend my organization as a good place to work.,1.1271567494043118,1.237232123495053,1.1557261454428716,0.47419679372955315
+num__missingindicator_Q18,Q18,no answer (flag),0.25345239053250307,I believe the results of this survey will be used to make my agency a better pl…,1.0615790219730352,1.0463996188372708,1.0856544922701206,1.0135100657619034
+num__missingindicator_Q19,Q19,no answer (flag),0.07985965760334812,My supervisor supports my need to balance work and other life issues.,1.0678899755709903,1.0609249976708146,1.0187948625208814,1.3291285600442986
+num__missingindicator_Q20,Q20,no answer (flag),0.2263578261926778,My supervisor is committed to a workforce representative of all segments of soc…,0.9734219379351238,1.0284943022336088,0.9244192445329321,1.0406906070350754
+num__missingindicator_Q21,Q21,no answer (flag),0.10829888504374492,Supervisors in my work unit support employee development.,0.9822709029653364,1.0930105839008917,0.9302008766479817,0.7969870030260138
+num__missingindicator_Q22,Q22,no answer (flag),0.0652306361958775,My supervisor listens to what I have to say.,1.2095885927136358,1.1981481720968274,1.0945957575442489,1.8387419166609178
+num__missingindicator_Q23,Q23,no answer (flag),0.06624479952885329,My supervisor treats me with respect.,0.8978012275565208,1.164811064860852,0.8209704011778446,0.5660449536809036
+num__missingindicator_Q24,Q24,no answer (flag),0.06795442738979875,I have trust and confidence in my supervisor.,0.9558523946185377,0.9676880670764786,0.9311637832770987,0.8711373824106617
+num__missingindicator_Q25,Q25,no answer (flag),0.04095594735687746,"Overall, how good a job do you feel is being done by you immediate supervisor?",1.1115579918532106,1.00542331545064,1.2335028286110417,0.9132535825390943
+num__missingindicator_Q26,Q26,no answer (flag),0.13483726452639896,"In my organization, senior leaders generate high levels of motivation and commi…",1.0922332446269818,1.0099988668563749,1.1006581240319704,1.3536716678703353
+num__missingindicator_Q27,Q27,no answer (flag),0.22223722377736907,My organization's senior leaders maintain high standards of honesty and integri…,0.904224825548925,0.985904491199192,0.8691983488060687,0.8059050612152521
+num__missingindicator_Q28,Q28,no answer (flag),0.11528686727059176,Managers communicate the goals of the organization.,1.0695085787391738,1.107611590900079,1.0567095271119449,0.9251340674192873
+num__missingindicator_Q29,Q29,no answer (flag),0.1446757251224708,"Mangers promote communication among different work units (for example, about pr…",0.9445652385854358,1.0130423968356062,0.9022358728348165,0.9062554746839663
+num__missingindicator_Q30,Q30,no answer (flag),0.2297394571689135,"Overall, how good a job do you feel is being done by the manager directly above…",0.9843315326777595,0.9749559201356234,0.9875465282599757,1.034708288567239
+num__missingindicator_Q31,Q31,no answer (flag),0.11769822620726275,I have a high level of respect for my organization's senior leaders.,0.9625060358658726,0.9349804374061125,0.9644727364434945,1.078226825728383
+num__missingindicator_Q32,Q32,no answer (flag),0.25820654497941536,Senior leaders demonstrate support for Work/Life programs.,0.9439289064981868,0.9700692395668611,0.9300477028615847,0.928900672289923
+num__missingindicator_Q33,Q33,no answer (flag),0.05749197675688769,How satisfied are you with your involvement in decisions that affect your work?,1.015867202618781,1.0570381742498354,0.9637069844841295,1.019211478424387
+num__missingindicator_Q34,Q34,no answer (flag),0.08154493265786925,How satisfied are you with the information you receive from management on what'…,0.958959135688519,0.962847247717475,0.9560525519907085,0.9823827834008967
+num__missingindicator_Q35,Q35,no answer (flag),0.08620973949179404,How satisfied are you with the recognition you receive for doing a good job?,1.0491221024695223,1.1078592498212354,1.0320733567275562,0.9000149288730257
+num__missingindicator_Q36,Q36,no answer (flag),0.09351143152270155,"Considering everything, how satisfied are you with your job?",1.3455487680947984,1.312593580775536,1.3259225640279395,1.6921396051254451
+num__missingindicator_Q37,Q37,no answer (flag),0.06675418572641448,"Considering everything, how satisfied are you with your pay?",1.0841227685307864,1.1377712207504076,1.0285679802341556,1.1594037901850918
+num__missingindicator_Q38,Q38,no answer (flag),0.051135855367818714,"Considering everything, how satisfied are you with your organization?",1.0053700843274695,0.9465878385716537,1.0306327467890135,1.1449121675968346
+num__missingindicator_Q58,Q58,no answer (flag),0.3497701470722551,How satisfied are you with the Telework program in your agency?,1.0447952855255176,0.9860511698535572,1.0881764542301045,1.0607643373300752
+num__missingindicator_Q60,Q60,no answer (flag),0.45700345644163093,"Alternative Work Schedules (for example, compressed work schedule, flexible wor…",1.078856970111509,1.072163513062077,1.0762608343472972,1.1272513162054294
+num__missingindicator_Q61,Q61,no answer (flag),0.487467569062889,"Health and Wellness Programs (for example, onsite exercise, flu vaccination, me…",1.034990520630977,0.9793387214445815,1.078247226916366,1.0496317773401191
+num__missingindicator_Q62,Q62,no answer (flag),0.497261772842738,"Employee Assistance Program - EAP (for example, short-term counseling, referral…",0.9584282778481982,0.8746659922618479,0.9819603860843766,1.2379987430597033
+num__missingindicator_Q63,Q63,no answer (flag),0.4523568900778421,"Child Care Programs (for example, child care center, parenting classes and supp…",0.9741822921004066,1.1484892412304477,0.8955186741403761,0.8868213866413315
+num__missingindicator_Q64,Q64,no answer (flag),0.4210865792798908,"Elder Care Programs (for example, elder/adult care, support groups, resources)",1.0781880787505458,0.9332418464433603,1.1369660874726242,1.3283541140652173
