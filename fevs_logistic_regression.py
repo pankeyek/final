@@ -1,68 +1,3 @@
-"""
-FEVS intent-to-leave: one multinomial logistic regression per survey year (no neural networks).
-
-For each FEVS year a logistic regression predicts the answer to "Are you considering leaving your organization
-within the next year, and if so, why?" from that year's own survey items. Years are modelled independently.
-
-The answer LETTERS mean different things in different years (2014-2019: B = another federal job, C = outside,
-D = other; 2020 on: B = other, C = another federal job, D = outside). Every year is recoded to the same four
-MEANINGS before modelling, and all outputs are named by meaning:
-    No        not considering leaving
-    Other     yes, for another reason (retirement, personal, ...)
-    Fed job   yes, to take another federal job
-    Outside   yes, to take a job outside the federal government
-
-WHAT IT PRODUCES (in OUT_DIR)
-  Per year
-    questions_<year>.csv       one row per survey question:
-                                 importance_*   the question's share of the model's total importance, 0-100%
-                                                (overall and for each type of leaving; all questions add up to 100%)
-                                 logloss_increase_*  the raw measure behind it: how much worse the predictions get
-                                                when the question's answers are scrambled
-                                 OR_*           odds ratio per answer point, holding the other questions fixed
-                                                (OR_any: any leaving vs no; OR_other/fedjob/outside: that type vs no;
-                                                below 1 = a higher answer goes with LESS leaving)
-                                 alone_*        how strongly the question on its own separates leavers from stayers,
-                                                -1..1 (negative = higher answers go with less leaving)
-    coefficients_<year>.csv    every model input (answer scales, "no answer" flags, categories) with its odds ratios
-    confusion_<year>.csv / confusion_argmax_<year>.csv / confusion_<year>.png
-                               who is predicted as what, for two decision rules (see below)
-    questions_<year>.png       top 10 questions overall and for each type of leaving
-  Across years
-    summary.csv                every metric per year, with 95% bootstrap intervals for the main ones
-    question_trends.csv        each question (matched across years by its exact wording) x year:
-                               importance, rank, odds ratio
-    findings.txt               key results in plain sentences (also printed at the end)
-    auc_by_year.png            how well each type of leaving can be predicted, per year, with 95% intervals
-    outcome_shares_by_year.png share of employees giving each answer, per year
-    fit_by_year.png            pseudo-R2 and balanced accuracy per year, with 95% intervals
-    question_trends.png        importance of the top questions across years
-    confusion_by_year.png      all confusion matrices on one page
-    calibration_by_year.png    predicted vs actual share considering leaving, by risk decile
-
-DECISION RULES for the confusion matrices
-    argmax           predict the most likely answer (scored by "accuracy")
-    prior-corrected  predict the answer most raised above its base rate; gives the rarer answers a fair chance
-                     (scored by "bal_acc_prior_corrected")
-
-NOTES
-  - Survey weights (POSTWT) are used in fitting and in every metric.
-  - The regularisation strength C is chosen per year on a validation part of the training data (C_GRID).
-  - 95% intervals come from a weighted bootstrap of the test set. They ignore the survey's sampling design,
-    so treat them as approximate (probably a little too narrow).
-  - Odds ratios hold all other questions fixed. Questions that overlap (e.g. two items about the supervisor)
-    share their effect, so one of them can look small or even flip sign; the alone_* columns show the simple,
-    one-question-at-a-time picture.
-
-Run:  python fevs_logit_by_year.py
-"""
-
-# =====================================================================================================
-# THREADS  (must be set before numpy is imported)
-# The maths library behind numpy can split every calculation over all processor threads. On laptops with mixed
-# fast/slow cores (e.g. Intel Core Ultra, 18 threads) that coordination can make it many times slower, so the
-# number of threads is capped. Set N_THREADS = None to let the library decide.
-# =====================================================================================================
 import os
 
 N_THREADS = 4
@@ -70,9 +5,7 @@ if N_THREADS:
     for _var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ.setdefault(_var, str(N_THREADS))
 
-# =====================================================================================================
-# IMPORTS
-# =====================================================================================================
+#imports
 import re
 import time
 import warnings
@@ -93,12 +26,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
-# =====================================================================================================
-# CONFIGURATION  (edit this block; nothing below needs changing for a normal run)
-# =====================================================================================================
-
-# --- Input files ---------------------------------------------------------------------------------------
-YEAR_FILES = {                       # survey year -> respondent-level data CSV (PRDF)
+#the data itself
+YEAR_FILES = {                       #responsents' answers to the survey
     2014: "2014_OPM_FEVS_PRDF_revised.csv",
     2015: "2015_OPM_FEVS_PRDF_Redacted.csv",
     2016: "2016_OPM_FEVS_PRDF_Redacted.csv",
@@ -111,7 +40,7 @@ YEAR_FILES = {                       # survey year -> respondent-level data CSV 
     2023: "2023_OPM_FEVS_PRDF_Redacted.csv",
     2024: "2024_OPM_FEVS_PRDF_rv20261007 export 2026-10-14 04-13-15.csv",
 }
-CODEBOOKS = {                        # optional but recommended: question text, categorical items, leak detection
+CODEBOOKS = {                        #the questions, the answer measurement, etc.
     2014: "2014 Public Release File Codebook.xlsx",
     2015: "2015_OPM_FEVS_PRDF_Codebook Redacted.xlsx",
     2016: "2016_OPM_FEVS_PRDF_Codebook Redacted.xlsx",
@@ -126,79 +55,64 @@ CODEBOOKS = {                        # optional but recommended: question text, 
 }
 OUT_DIR = "logit_by_year_out"
 
-# --- Columns -------------------------------------------------------------------------------------------
-WEIGHT_COL = "POSTWT"                # survey weight; if absent every respondent gets weight 1
-DEFAULT_TARGET = "DLEAVING"          # intent-to-leave variable
-TARGET_COL = {2020: "DLEAVINGB"}     # per-year override. 2020 has no DLEAVING: B = intent "today" (Sept-Oct 2020)
+#columns
+WEIGHT_COL = "POSTWT"                #survey weights
+DEFAULT_TARGET = "DLEAVING"          #intent to leave
+TARGET_COL = {2020: "DLEAVINGB"}     #2020 data is a little weird/special, hence this line
 
-# --- What each answer letter means, per year (checked against the codebook when it lists the answers) -----
-# Meanings: 0 = No, 1 = Other, 2 = Fed job, 3 = Outside.
-CODING_FROM_2020 = {"A": 0, "B": 1, "C": 2, "D": 3}   # B other, C another federal job, D outside federal govt
-CODING_2014_2019 = {"A": 0, "B": 2, "C": 3, "D": 1}   # B another federal job, C outside federal govt, D other
-ANSWER_CODING = {year: CODING_2014_2019 for year in range(2014, 2020)}   # years not listed use CODING_FROM_2020
+#different years have different letters for "No", "Yes, within the fedgov", "Yes, outside the fedgov", "Yes, other". Sometimes, the order is ABCD; sometimes it's ADCB
+CODING_FROM_2020 = {"A": 0, "B": 1, "C": 2, "D": 3}   #post2020 order is ADBC
+CODING_2014_2019 = {"A": 0, "B": 2, "C": 3, "D": 1}   #pre2020 order is ABCD
+ANSWER_CODING = {year: CODING_2014_2019 for year in range(2014, 2020)}   #if we get hands on new data (2025), it will use post2020 order
 
-# Extra respondent fields given to the model besides the survey items, e.g. ["DAGEGRP", "DSUPER", "DFEDTEN"].
-# They are treated as categories. Empty = survey items only. (Not recommended: race / sex / disability fields,
-# and not DRETIRE: planning to retire is close to restating the "Other" answer.)
+#DRETIRE is ignored cause it correlates too much with intent to leave "Yes, other"
 EXTRA_FEATURES = []
 
-# Items that must NOT be inputs because they restate the outcome. Any item whose codebook text matches
-# LEAK_TEXT (below) is also removed automatically.
+#lame questions that leak the answer. "Do you intend to leave your work?" predicts intent to leave your work. bad!
 LEAK_ITEMS = {
-    2019: ["Q76"],                   # "Are you looking for another job because of the partial government shutdown?"
+    2019: ["Q76"],                   #"Are you looking for another job because of the partial government shutdown?"
     2022: ["Q93"],
 }
-CATEGORICAL_FALLBACK = ["Q91"]       # used only when no codebook is available (telework schedule: categories, not a scale)
+CATEGORICAL_FALLBACK = ["Q91"]
 
-# --- Model ---------------------------------------------------------------------------------------------
-C_GRID = [0.01, 0.1, 1.0]            # regularisation strengths tried per year (smaller = stronger shrinkage)
-VALID_SHARE = 0.20                   # share of the training rows used to choose C (the final model uses all of them)
-MAX_ITER = 1000                      # optimiser iterations
-TEST_SIZE = 0.20                     # share of respondents held out for testing
-SEED = 42
+#the model
+C_GRID = [0.01, 0.1, 1.0]            #smaller - stronger shrinkage
+VALID_SHARE = 0.20
+MAX_ITER = 1000
+TEST_SIZE = 0.20                     #testing split (20% for testing, 80% for training)
+SEED = 67                            #six seveeen
 
-# --- Analysis ------------------------------------------------------------------------------------------
-N_BOOT = 200                         # bootstrap repetitions for the 95% intervals
-IMP_REPEATS = 5                      # shuffles per question in the importance measure (on the whole test set)
-TOP_SHARE = 0.10                     # "top 10% highest-risk" for the lift / capture measures
-N_CAL_BINS = 10                      # risk groups in the calibration check
-TOP_N = 15                           # questions printed per year
-TREND_MIN_YEARS = 3                  # a question must appear in at least this many years to rank in the trends
-TREND_TOP = 20                       # questions shown in question_trends.png
+#the analysis (not specifically ml)
+N_BOOT = 200
+IMP_REPEATS = 5
+TOP_SHARE = 0.10
+N_CAL_BINS = 10
+TOP_N = 15                           #questions printed
+TREND_MIN_YEARS = 3                  #minimum years for a question to be considered "trendy"
+TREND_TOP = 20
 
 
-# =====================================================================================================
-# CONSTANTS  (answer meanings, text patterns, chart colours)
-# =====================================================================================================
+#the details
 CLASSES = [0, 1, 2, 3]
-NAMES = {0: "No", 1: "Other", 2: "Fed job", 3: "Outside"}                     # short, for tables and axes
+NAMES = {0: "No", 1: "Other", 2: "Fed job", 3: "Outside"}
 LABELS = {0: "No", 1: "Yes, other reason", 2: "Yes, another federal job", 3: "Yes, outside federal govt"}
-LEAVE_TYPES = [(1, "other"), (2, "fedjob"), (3, "outside")]                   # class -> suffix in column names
+LEAVE_TYPES = [(1, "other"), (2, "fedjob"), (3, "outside")]
 TARGETS = [("any", "any leaving")] + [(key, LABELS[k]) for k, key in LEAVE_TYPES]
 
-# Codebook text that marks an item as restating the outcome, and answer wording that marks an item as a scale.
+#bad questions detector
 LEAK_TEXT = re.compile(r"considering leaving|intend to leave|leaving your organization|leave your organization"
                        r"|looking for another job", re.I)
 ORDINAL_HINT = re.compile(r"\b(agree|disagree|satisfied|dissatisfied|always|rarely|good|poor|negative)\b", re.I)
-ITEM_NAME = re.compile(r"Q\d+(_\d+)?")                # Q12, or Q50_3 for a select-all-that-apply box
-REDACTED_TEXT = re.compile(r"has been redacted", re.I)   # codebook placeholder text: not matched across years
+ITEM_NAME = re.compile(r"Q\d+(_\d+)?")
+REDACTED_TEXT = re.compile(r"has been redacted", re.I)
 
-# Chart colours: one fixed colour per type of leaving in every chart; "any leaving" in neutral dark grey.
+#colors!
 COLORS = {"any": "#3d3d3d", "other": "#257de0", "fedjob": "#f47230", "outside": "#00b894"}
 SEQ_CMAP = LinearSegmentedColormap.from_list("seq_blue", ["#ffffff", "#cce3fd", "#6aabf1", "#2370cd", "#0e3d7e"])
 EPS = np.finfo(np.float64).eps
 
 
-# =====================================================================================================
-# CODEBOOK
-# OPM codebooks come in two layouts, and the reader handles both:
-#   long  (2020 on, and e.g. the 2019 "Shutdown" sheet): column A = variable, B = question text,
-#         C = answer code, D = answer label; a variable's answer rows follow it with column A blank.
-#   wide  (2014-2019 "Core Survey Items" sheet, header "Item Number and Text"): one row per item,
-#         A = item number, B = question text, C onwards = answer labels.
-# Item numbers are turned into data column names (76 -> Q76, 75_1 -> Q75_1). Sheets named "... survey items" are
-# read first, so their entry wins if a variable appears in more than one sheet.
-# =====================================================================================================
+#codebook
 def var_name(cell):
     """Codebook variable cell -> data column name, or None for an empty cell / header."""
     if cell is None:
@@ -221,8 +135,8 @@ def read_wide_sheet(rows, info):
         r = tuple(row) + (None,) * 3
         var = var_name(r[0])
         if not var or not ITEM_NAME.fullmatch(var) or var in info or not r[1]:
-            continue                                               # header / section rows have no item number
-        text = re.sub(r"^\d+\.\s*", "", str(r[1]).strip())        # 2014-2015 repeat the number: "76. Employee ..."
+            continue
+        text = re.sub(r"^\d+\.\s*", "", str(r[1]).strip())        #2014 and 2015 data repeat the question number (in the question itself)
         choices = [str(c).strip() for c in r[2:] if c is not None and str(c).strip()]
         info[var] = {"text": text, "choices": choices, "codes": []}
 
@@ -231,19 +145,17 @@ def read_long_sheet(rows, info):
     current, parent_text = None, ""
     for row in rows:
         var, text, code, label = (tuple(row) + (None,) * 4)[:4]
-        # A new variable starts on any row whose first cell is filled (except the header row).
         name = var_name(var)
         if name is not None:
-            if name in info:                                       # already read from an earlier sheet: skip it
+            if name in info:
                 current = None
                 continue
             current = name
             info[current] = {"text": str(text).strip() if text else "", "choices": [], "codes": []}
             if "_" not in current:
                 parent_text = info[current]["text"]
-            elif not info[current]["text"] and label is not None:   # select-all box without its own text
+            elif not info[current]["text"] and label is not None:
                 info[current]["text"] = f"{str(label).strip()} — {parent_text}"
-        # Every row with a code and a label is one answer option of the current variable.
         if current and code is not None and label is not None:
             info[current]["choices"].append(str(label).strip())
             info[current]["codes"].append(str(code).strip())
@@ -254,7 +166,7 @@ def read_codebook(path):
     info = {}
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     try:
-        sheets = sorted(wb.worksheets, key=lambda ws: "survey item" not in ws.title.lower())   # item sheets first
+        sheets = sorted(wb.worksheets, key=lambda ws: "survey item" not in ws.title.lower())
         for ws in sheets:
             rows = list(ws.iter_rows(values_only=True))
             if is_wide_sheet(rows):
@@ -277,17 +189,13 @@ def text_key(text):
     return re.sub(r"[^a-z0-9]+", " ", str(text).lower()).strip()
 
 
-# =====================================================================================================
-# ANSWER CODING
-# Turns each year's letters into the common meanings, and checks the configured coding against the answer
-# labels in the codebook when the codebook lists them.
-# =====================================================================================================
+#making sure DLEAVING categories are not conflated or smth
 def meaning_of(label):
     """Answer label text -> meaning index (0 No, 1 Other, 2 Fed job, 3 Outside)."""
     s = label.lower()
     if re.match(r"\s*no\b", s):
         return 0
-    if "outside" in s:                                             # test before "federal": "outside Federal Gov"
+    if "outside" in s:
         return 3
     if "federal" in s:
         return 2
@@ -310,19 +218,13 @@ def answer_coding(year, target, codebook):
     return coding
 
 
-# =====================================================================================================
-# DATA LOADING
-# Turns one year's CSV into model inputs. Item types:
-#   numeric      ordered answer scales (1-5 etc.); "X" (do not know) and blanks become missing
-#   boxes        select-all-that-apply ticks (Q50_1, Q50_2, ...); blank = not ticked = 0
-#   categorical  items whose answers are categories, not a scale (e.g. telework schedule), plus EXTRA_FEATURES
-# =====================================================================================================
+#DATA
 class YearData(NamedTuple):
-    X: pd.DataFrame          # one row per kept respondent, one column per question
-    y: pd.Series             # outcome coded 0..3 (No, Other, Fed job, Outside)
-    w: pd.Series             # survey weight
-    num_cols: list           # numeric + box inputs (scaled)
-    cat_cols: list           # categorical inputs (one-hot encoded)
+    X: pd.DataFrame
+    y: pd.Series
+    w: pd.Series
+    num_cols: list
+    cat_cols: list
 
 
 def find_leak_items(year, codebook):
@@ -356,7 +258,6 @@ def as_category(s):
 
 
 def load_year(year, path, codebook):
-    # --- Which columns to read ---------------------------------------------------------------------------
     target = TARGET_COL.get(year, DEFAULT_TARGET)
     header = pd.read_csv(path, nrows=0).columns
     if target not in header:
@@ -366,22 +267,20 @@ def load_year(year, path, codebook):
     items = [c for c in header if ITEM_NAME.fullmatch(c) and c not in leak]
     extra = [c for c in EXTRA_FEATURES if c in header and c not in items and c not in (target, WEIGHT_COL)]
     usecols = items + extra + [target] + ([WEIGHT_COL] if has_weight else [])
-    # "X" (do not know) is read as missing straight away: columns stay numeric, ~6x less memory than text.
+    #i'm not wasting allat memory on useless 'X's and 'idk's
     raw = pd.read_csv(path, usecols=usecols, na_values=["X"], low_memory=False)
 
-    # --- Outcome (recoded to common meanings) and weight ---------------------------------------------------
     coding = answer_coding(year, target, codebook)
-    y = raw[target].astype(str).str.strip().str.upper().map(coding)                 # anything else -> NaN
+    y = raw[target].astype(str).str.strip().str.upper().map(coding)
     if has_weight:
         w = pd.to_numeric(raw[WEIGHT_COL], errors="coerce").fillna(0).astype("float64")
     else:
         w = pd.Series(1.0, index=raw.index, dtype="float64")
 
-    # --- Inputs, by item type ----------------------------------------------------------------------------
     num_items, boxes, cat_items = split_item_types(items, codebook)
     cols = {}
     for c in num_items:
-        cols[c] = pd.to_numeric(raw[c], errors="coerce").astype("float32")             # blank -> NaN
+        cols[c] = pd.to_numeric(raw[c], errors="coerce").astype("float32")
     for c in boxes:
         cols[c] = pd.to_numeric(raw[c], errors="coerce").fillna(0).clip(0, 1).astype("float32")
     for c in cat_items + extra:
@@ -389,14 +288,14 @@ def load_year(year, path, codebook):
     X = pd.DataFrame(cols, index=raw.index)
     del raw
 
-    # --- Drop numeric items with (almost) no answers, e.g. redacted items --------------------------------
+    #f a question does not have enough answers, it's useless
     empty = [c for c in num_items if X[c].notna().mean() < 0.01]
     X = X.drop(columns=empty)
     scale_items = [c for c in num_items if c not in empty]
     num_cols = scale_items + boxes
     cat_cols = cat_items + extra
 
-    # --- Keep respondents with a valid outcome, a positive weight and at least half the scale items -------
+    #if a respondent did not answer enough questions, they're useless
     answered = X[scale_items].notna().sum(axis=1)
     keep = y.notna() & (w > 0) & (answered >= max(1, len(scale_items) // 2))
 
@@ -408,13 +307,8 @@ def load_year(year, path, codebook):
                     w[keep].reset_index(drop=True), num_cols, cat_cols)
 
 
-# =====================================================================================================
-# PREPROCESSING
-# Numeric: fill missing with the median, add a "no answer" flag per item that has gaps, standardise.
-# Categorical: one-hot encode (categories unseen in training are ignored).
-# feature_map() records, for every model input column, which question it comes from, what kind it is, and the
-# standard deviation used to scale it (to turn coefficients back into "per answer point").
-# =====================================================================================================
+#preprocessing
+#prep for random/new data
 def make_prep(num_cols, cat_cols):
     num_pipe = Pipeline([("imp", SimpleImputer(strategy="median", add_indicator=True)), ("sc", StandardScaler())])
     parts = [("num", num_pipe, num_cols)]
@@ -447,12 +341,7 @@ def feature_map(prep, cat_cols):
     return pd.DataFrame(rows)
 
 
-# =====================================================================================================
-# MODEL FITTING
-# Multinomial logistic regression with survey weights. C is chosen by weighted log-loss on a validation part of
-# the training rows, then the model is refitted on all training rows. A second, binary model (any leaving vs no)
-# with the same C gives the "any leaving" odds ratios.
-# =====================================================================================================
+#MODEL FITTING
 def fit_logit(X, y, w, C, label=""):
     t0 = time.time()
     model = LogisticRegression(C=C, max_iter=MAX_ITER)
@@ -460,7 +349,7 @@ def fit_logit(X, y, w, C, label=""):
         warnings.simplefilter("always", ConvergenceWarning)
         model.fit(X, y, sample_weight=w)
     converged = not any(issubclass(c.category, ConvergenceWarning) for c in caught)
-    if label:                                                      # progress line, so long fits don't look stuck
+    if label:                                                      #i was pissed as fuck at my terminal stopping, hence some text generation while fitting so that the program does not look stuck 
         print(f"      {label}: {time.time() - t0:.0f}s, {int(np.max(model.n_iter_))} optimiser steps", flush=True)
     return model, converged
 
@@ -487,11 +376,7 @@ def choose_C_and_fit(Xtr, ytr, wtr):
     return model, any_model, best_C, val_loss, converged and any_converged
 
 
-# =====================================================================================================
-# FAST WEIGHTED METRICS
-# Written with numpy so that the bootstrap (N_BOOT re-weightings) and the importance shuffles stay quick.
-# weighted_auc() sorts the scores once (auc_prepare) and can then be re-evaluated for any set of weights.
-# =====================================================================================================
+#weighted metrics!
 def wmean(v, w):
     return float(np.sum(v * w) / np.sum(w))
 
@@ -553,10 +438,8 @@ def top_share_stats(score, pos, w, share):
     return float(in_top / np.sum(w[top]) / overall), float(in_top / np.sum(w * pos))
 
 
-# =====================================================================================================
-# EVALUATION
-# Test-set metrics with 95% bootstrap intervals, confusion matrices, top-10% lift and calibration.
-# =====================================================================================================
+#MODEL EVALUATION
+#confusion matrices
 def target_scores(P, y):
     """For each target: (score, positive flag). Any leaving = 1 - P(No)."""
     out = {"any": (1 - P[:, 0], (y > 0).astype(float))}
@@ -586,23 +469,19 @@ def evaluate(P, y, w, prior, rng):
             r[f"AUC_{key}"] = weighted_auc(prepared[key], pos, wt)
         return r
 
-    # --- Point estimates ---------------------------------------------------------------------------------
     m = core(w)
     m["accuracy"] = wmean(preds["argmax"] == y, w)
-    m["acc_baseline"] = wmean(y == prior.argmax(), w)                     # always guess the commonest answer
+    m["acc_baseline"] = wmean(y == prior.argmax(), w)                     #just keep guessing A cause the majority of answers is A ("No, I do not intend to leave")
     m["bal_acc_argmax"] = balanced_accuracy(y, preds["argmax"], w)
 
-    # --- 95% bootstrap intervals (Poisson re-weighting of the test respondents) -----------------------------
     boots = [core(w * rng.poisson(1.0, len(w))) for _ in range(N_BOOT)]
     for name in boots[0]:
         vals = np.array([b[name] for b in boots], dtype=float)
         m[f"{name}_lo"], m[f"{name}_hi"] = np.nanpercentile(vals, [2.5, 97.5])
 
-    # --- Top-10% lift and capture -------------------------------------------------------------------------
     for key, (score, pos) in targets.items():
         m[f"lift_top_{key}"], m[f"capture_top_{key}"] = top_share_stats(score, pos, w, TOP_SHARE)
 
-    # --- Calibration of "any leaving": predicted vs actual share in risk deciles ----------------------------
     score, pos = targets["any"]
     edges = np.quantile(score, np.linspace(0, 1, N_CAL_BINS + 1))
     bins = np.clip(np.searchsorted(edges, score, side="right") - 1, 0, N_CAL_BINS - 1)
@@ -615,16 +494,7 @@ def evaluate(P, y, w, prior, rng):
     return m, cms, cal
 
 
-# =====================================================================================================
-# QUESTION ANALYSIS
-#   importance_*  permutation importance, done inside the fitted (linear) model: scrambling a question's input
-#                 columns changes the model's scores by contrib[perm] - contrib, so no refitting or re-transforming
-#                 is needed. Raw measure: the increase in log-loss (overall, and one-vs-rest for each type of leaving).
-#                 Reported as each question's share of the total increase over all questions (negative = noise = 0),
-#                 so a year's questions add up to 100% and years can be compared.
-#   OR_*          odds ratio per answer point = exp(coefficient / SD of the question).
-#   alone_*       2*AUC - 1 of the raw answer on its own (-1..1), test rows that answered the question.
-# =====================================================================================================
+#questions
 def full_coefs(model):
     """(4, p) coefficients and (4,) intercepts in class order; NaN rows for classes absent from training."""
     W = np.full((len(CLASSES), model.coef_.shape[1]), np.nan)
@@ -707,7 +577,7 @@ def question_table(model, any_model, fmap, Xte, Xraw_te, y, w, num_cols, codeboo
         r.update(alone.get(item, {}))
         rows.append(r)
     t = pd.DataFrame(rows)
-    for key in ["overall"] + [key for _, key in LEAVE_TYPES]:          # share of the total, 0..1, sums to 1
+    for key in ["overall"] + [key for _, key in LEAVE_TYPES]:
         raw = t[f"logloss_increase_{key}"].clip(lower=0)
         t.insert(t.columns.get_loc(f"logloss_increase_{key}"), f"importance_{key}",
                  raw / raw.sum() if raw.sum() > 0 else np.nan)
@@ -716,9 +586,7 @@ def question_table(model, any_model, fmap, Xte, Xraw_te, y, w, num_cols, codeboo
     return t, coefs
 
 
-# =====================================================================================================
-# PER-YEAR PLOTS
-# =====================================================================================================
+#each year graphs
 RULE_TITLES = {"argmax": "Most likely answer (argmax)", "prior_corrected": "Prior-corrected"}
 
 
@@ -778,15 +646,14 @@ def plot_questions_year(year, q, path):
     plt.close(fig)
 
 
-# =====================================================================================================
-# ONE YEAR: load -> split -> preprocess -> choose C and fit -> evaluate -> questions -> save
-# =====================================================================================================
+#one year's cycle
+#preprocess, fit, evaluate, save, and allat stuff
 def fmt3(v):
     return f"{v:.3f}"
 
 
 def run_year(year, path):
-    # --- Stopwatch: records the seconds spent in each step and announces the next one as it starts ----------
+    #the wait is so fucking annoying that i need a constant time clarification
     timings, t_step = {}, time.time()
 
     def announce(step):
@@ -801,7 +668,6 @@ def run_year(year, path):
 
     rng = np.random.default_rng(SEED)
 
-    # --- Codebook and data -------------------------------------------------------------------------------
     announce("loading data")
     cb_path = CODEBOOKS.get(year)
     codebook = read_codebook(cb_path) if cb_path and os.path.exists(cb_path) else {}
@@ -812,7 +678,7 @@ def run_year(year, path):
     shares = np.bincount(y_all, weights=w_all, minlength=len(CLASSES)) / w_all.sum()
     lap("load data", "preparing inputs")
 
-    # --- Train / test split (stratified on the answer) and preprocessing (fitted on training rows only) -------
+    #train-test split and preprocessing
     tr, te = train_test_split(np.arange(len(data.X)), test_size=TEST_SIZE, random_state=SEED, stratify=y_all)
     prep = make_prep(data.num_cols, data.cat_cols)
     Xtr = prep.fit_transform(data.X.iloc[tr]).astype(np.float64)
@@ -822,24 +688,24 @@ def run_year(year, path):
     prior = np.bincount(ytr, weights=wtr, minlength=len(CLASSES)) / wtr.sum()     # weighted training shares
     lap("preprocess", f"fitting logistic regression on {len(tr):,} rows (trying C = {C_GRID})")
 
-    # --- Fit ---------------------------------------------------------------------------------------------
+    #fitting
     model, any_model, best_C, val_loss, converged = choose_C_and_fit(Xtr, ytr, wtr)
     print(f"  {year}: chose C = {best_C} (validation log-loss: "
           + ", ".join(f"C={c}: {v:.4f}" for c, v in val_loss.items()) + ")"
           + ("" if converged else " | WARNING: optimiser did not fully converge; raise MAX_ITER"), flush=True)
     lap("fit", "evaluating on the test set")
 
-    # --- Evaluate --------------------------------------------------------------------------------------------
+    #evaluation
     P = proba4(model, Xte)
     metrics, cms, cal = evaluate(P, yte, wte, prior, rng)
     lap("evaluate", f"analysing {data.X.shape[1]} questions")
 
-    # --- Questions -------------------------------------------------------------------------------------------
+    #questions
     questions, coefs = question_table(model, any_model, fmap, Xte, data.X.iloc[te].reset_index(drop=True),
                                       yte, wte, data.num_cols, codebook, rng)
     lap("questions", "saving tables and figures")
 
-    # --- Save --------------------------------------------------------------------------------------------
+    #save
     questions.to_csv(os.path.join(OUT_DIR, f"questions_{year}.csv"), index=False)
     coefs.to_csv(os.path.join(OUT_DIR, f"coefficients_{year}.csv"), index=False)
     cms["prior_corrected"].to_csv(os.path.join(OUT_DIR, f"confusion_{year}.csv"))
@@ -848,7 +714,7 @@ def run_year(year, path):
     plot_questions_year(year, questions, os.path.join(OUT_DIR, f"questions_{year}.png"))
     lap("save")
 
-    # --- Print -------------------------------------------------------------------------------------------
+    #print
     print(f"  {year}: time per step: " + ", ".join(f"{k} {v:.0f}s" for k, v in timings.items())
           + f" | total {sum(timings.values()):.0f}s")
     print(f"\n  {year} test results (95% interval in brackets):")
@@ -876,9 +742,7 @@ def run_year(year, path):
     return {**info, **metrics}, questions, cms, cal
 
 
-# =====================================================================================================
-# CROSS-YEAR: summary table, trend charts, question trends matched by wording, plain-language findings
-# =====================================================================================================
+#cross year stuff
 def style_axes(ax):
     ax.grid(axis="y", color="#e6e6e6", linewidth=0.8)
     ax.set_axisbelow(True)
@@ -972,9 +836,9 @@ def build_question_trends(questions_by_year):
         seen = set()
         for r in q.itertuples():
             if not r.text or REDACTED_TEXT.search(r.text):
-                continue                                           # no real wording: cannot match across years
+                continue
             key = text_key(r.text)
-            if key in seen:                                        # same wording twice in one year: keep apart
+            if key in seen:
                 key = f"{key} [{r.item}]"
             seen.add(key)
             rows.append({"key": key, "text": r.text, "year": yr, "item": r.item, "rank": r.rank,
@@ -1003,7 +867,7 @@ def plot_question_trends(trends, path):
             .reindex(index=top.index, columns=years))
     values = 100 * grid.to_numpy(dtype=float)
     fig, ax = plt.subplots(figsize=(1.0 * len(years) + 6, 0.42 * len(top) + 1.8))
-    ax.set_facecolor("#f2f2f2")                                    # grey = question not asked that year
+    ax.set_facecolor("#f2f2f2")
     im = ax.imshow(np.ma.masked_invalid(values), cmap=SEQ_CMAP, vmin=0, vmax=np.nanmax(values), aspect="auto")
     vmax = np.nanmax(values)
     for i in range(values.shape[0]):
@@ -1026,7 +890,7 @@ def findings_text(s, trends):
     lines = []
     yrs = list(s.index)
 
-    # --- Which answer is easiest to predict ----------------------------------------------------------------
+    #answer easiest to predict (probably "Yes, outside the federal government" cause these poor people are not paid anything
     keys = [key for _, key in LEAVE_TYPES]
     mean_auc = {key: s[f"AUC_{key}"].mean() for key in keys}
     order = sorted(keys, key=mean_auc.get, reverse=True)
@@ -1039,7 +903,7 @@ def findings_text(s, trends):
     lines.append(f"  {'any leaving':<28} {s['AUC_any'].mean():.3f}  (range {s['AUC_any'].min():.3f}-"
                  f"{s['AUC_any'].max():.3f})")
 
-    # --- Best and worst year -----------------------------------------------------------------------------
+    #best and worst years
     if len(yrs) > 1:
         hi, lo = s["AUC_any"].idxmax(), s["AUC_any"].idxmin()
         overlap = s.at[lo, "AUC_any_hi"] >= s.at[hi, "AUC_any_lo"]
@@ -1049,7 +913,7 @@ def findings_text(s, trends):
     lines.append(f"Pseudo-R² ranges {s['pseudo_R2'].min():.3f}-{s['pseudo_R2'].max():.3f}: the survey explains "
                  f"roughly {100 * s['pseudo_R2'].mean():.0f}% of the uncertainty about who is considering leaving.")
 
-    # --- Outcome trends ----------------------------------------------------------------------------------
+    #the trends
     first, last = yrs[0], yrs[-1]
     peak = s["share_any_leaving"].idxmax()
     lines.append(f"\nSHARE CONSIDERING LEAVING: {100 * s.at[first, 'share_any_leaving']:.1f}% in {first}, "
@@ -1059,13 +923,13 @@ def findings_text(s, trends):
         col = f"share_{NAMES[k].lower().replace(' ', '')}"
         lines.append(f"  {LABELS[k]:<28} {100 * s.at[first, col]:.1f}% -> {100 * s.at[last, col]:.1f}%")
 
-    # --- Usefulness for targeting --------------------------------------------------------------------------
+    #which questions to target
     lines.append(f"\nTARGETING: the {TOP_SHARE:.0%} of employees the model rates most at risk contain, on average,")
     for key, label in TARGETS:
         lines.append(f"  {100 * s[f'capture_top_{key}'].mean():.0f}% of those answering '{label}' "
                      f"({s[f'lift_top_{key}'].mean():.1f}x their average rate)")
 
-    # --- Questions ---------------------------------------------------------------------------------------
+    #questions
     if not trends.empty:
         min_years = min(TREND_MIN_YEARS, trends["year"].nunique())
         lines.append(f"\nMOST IMPORTANT QUESTIONS across years (asked in at least {min_years} "
@@ -1077,8 +941,7 @@ def findings_text(s, trends):
             for r in top.itertuples():
                 lines.append(f"    {100 * r.mean:4.1f}%  {short(r.text, 90)}  ({r.years} years)")
 
-        # --- Biggest movers: change in share of importance, first -> last survey year ----------------------
-        # (shares, not ranks: rank jumps among near-zero questions are noise)
+        #questions that moved in importance the most
         both = trends[trends["year"].isin([first, last])].pivot_table(index="key", columns="year",
                                                                       values="importance_overall")
         if first != last and {first, last} <= set(both.columns):
@@ -1098,7 +961,6 @@ def findings_text(s, trends):
 
 
 def summarize(results, questions_by_year, cms_by_year, cal_by_year):
-    # --- Table ---------------------------------------------------------------------------------------------
     s = pd.DataFrame(results).set_index("year").sort_index()
     s.to_csv(os.path.join(OUT_DIR, "summary.csv"))
     print("\n" + "=" * 18 + " SUMMARY (test set) " + "=" * 18)
@@ -1106,11 +968,9 @@ def summarize(results, questions_by_year, cms_by_year, cal_by_year):
             "AUC_other", "AUC_fedjob", "AUC_outside", "share_any_leaving"]
     print(s[cols].to_string(float_format=fmt3))
 
-    # --- Question trends -----------------------------------------------------------------------------------
     trends = build_question_trends(questions_by_year)
     trends.to_csv(os.path.join(OUT_DIR, "question_trends.csv"), index=False)
 
-    # --- Charts --------------------------------------------------------------------------------------------
     plot_auc_by_year(s, os.path.join(OUT_DIR, "auc_by_year.png"))
     plot_outcome_shares(s, os.path.join(OUT_DIR, "outcome_shares_by_year.png"))
     plot_fit_by_year(s, os.path.join(OUT_DIR, "fit_by_year.png"))
@@ -1118,16 +978,13 @@ def summarize(results, questions_by_year, cms_by_year, cal_by_year):
     plot_calibration_grid(cal_by_year, os.path.join(OUT_DIR, "calibration_by_year.png"))
     plot_question_trends(trends, os.path.join(OUT_DIR, "question_trends.png"))
 
-    # --- Findings ------------------------------------------------------------------------------------------
     text = findings_text(s, trends)
     with open(os.path.join(OUT_DIR, "findings.txt"), "w", encoding="utf-8") as f:
         f.write(text + "\n")
     print("\n" + "=" * 18 + " FINDINGS " + "=" * 18 + "\n" + text)
 
 
-# =====================================================================================================
-# MAIN
-# =====================================================================================================
+#скука смертная
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     results, questions_by_year, cms_by_year, cal_by_year = [], {}, {}, {}
