@@ -1,1 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#546BFA"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F6F8"
+textColor = "#1B2440"
+borderColor = "#E3E6EC"
+showWidgetBorder = true
+baseRadius = "4px"
+baseFontSize = 15
+font = "Public Sans:https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Source Serif 4:https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap, serif"
+chartCategoricalColors = ["#546BFA", "#D9622B", "#1A9E70", "#A3AABB"]
 
+[theme.sidebar]
+backgroundColor = "#F7F8FA"
+
+[client]
+toolbarMode = "minimal"
